@@ -79,7 +79,7 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
         totalItems: totalExp,
         errorRate: errorRate,
         adherenceRate: adherenceRate,
-        isAlert: errorRate > 3.0 || adherenceRate < 97.0,
+        isAlert: errorRate > 5.0 || adherenceRate < 95.0,
       };
     }).sort((a, b) => b.errorRate - a.errorRate);
   }, [blitzes, vehicles]);
@@ -126,7 +126,7 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
         <div>
           <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <BarChart2 className="w-6 h-6 text-blue-600" />
-            <span>Dashboard Total Acumulado &bull; Meta &ge; 97.0%</span>
+            <span>Dashboard Total Acumulado &bull; Meta &ge; 95.0%</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Universo de <strong>{TOTAL_EXPEDITED_VEHICLES.toLocaleString('pt-BR')} carros</strong> expedidos &bull; Amostragem de <strong>2 carros por dia útil</strong> (Seg-Sex, exceto feriados).
@@ -192,44 +192,44 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
           </p>
         </div>
 
-        {/* KPI 2: Aderência Global de Carregamento (Meta >= 97%) */}
+        {/* KPI 2: Aderência Global de Carregamento (Meta >= 95%) */}
         <div className={`rounded-xl border p-4 shadow-sm ${
-          globalAdherenceRate < 97.0 ? 'bg-rose-50 border-rose-200' : 'bg-white border-slate-200'
+          globalAdherenceRate < 95.0 ? 'bg-rose-50 border-rose-200' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Aderência Global</span>
-            <div className={`p-1.5 rounded-lg ${globalAdherenceRate >= 97.0 ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-100 text-rose-700'}`}>
+            <div className={`p-1.5 rounded-lg ${globalAdherenceRate >= 95.0 ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-100 text-rose-700'}`}>
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-1.5">
-            <span className={`text-2xl font-black ${globalAdherenceRate >= 97.0 ? 'text-emerald-700' : 'text-rose-600'}`}>
+            <span className={`text-2xl font-black ${globalAdherenceRate >= 95.0 ? 'text-emerald-700' : 'text-rose-600'}`}>
               {globalAdherenceRate.toFixed(2)}%
             </span>
             <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">
-              Meta: &ge;97%
+              Meta: &ge;95%
             </span>
           </div>
           <p className="text-[10px] text-slate-500 mt-1">
-            {globalAdherenceRate >= 97.0 ? '✓ Dentro da meta corporativa' : '⚠ Abaixo do target (97%)'}
+            {globalAdherenceRate >= 95.0 ? '✓ Dentro da meta corporativa' : '⚠ Abaixo do target (95%)'}
           </p>
         </div>
 
-        {/* KPI 3: Taxa de Dispersão (Erro <= 3%) */}
+        {/* KPI 3: Taxa de Dispersão (Erro <= 5%) */}
         <div className={`rounded-xl border p-4 shadow-sm ${
-          globalErrorRate > 3.0 ? 'bg-rose-50 border-rose-200' : 'bg-white border-slate-200'
+          globalErrorRate > 5.0 ? 'bg-rose-50 border-rose-200' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Taxa de Dispersão</span>
-            <div className={`p-1.5 rounded-lg ${globalErrorRate > 3.0 ? 'bg-rose-100 text-rose-700' : 'bg-blue-50 text-blue-600'}`}>
+            <div className={`p-1.5 rounded-lg ${globalErrorRate > 5.0 ? 'bg-rose-100 text-rose-700' : 'bg-blue-50 text-blue-600'}`}>
               <Target className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-1.5">
-            <span className={`text-2xl font-black ${globalErrorRate > 3.0 ? 'text-rose-600' : 'text-slate-900'}`}>
+            <span className={`text-2xl font-black ${globalErrorRate > 5.0 ? 'text-rose-600' : 'text-slate-900'}`}>
               {globalErrorRate.toFixed(2)}%
             </span>
-            <span className="text-[10px] text-slate-500 font-medium">(Meta: &le;3%)</span>
+            <span className="text-[10px] text-slate-500 font-medium">(Meta: &le;5%)</span>
           </div>
           <p className="text-[10px] text-slate-500 mt-1">
             {totalErrors.toLocaleString('pt-BR')} itens com divergência
@@ -248,7 +248,7 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
           </div>
           <div className="mt-2 flex items-baseline gap-1.5">
             <span className="text-2xl font-black text-rose-600">{totalAlerts}</span>
-            <span className="text-xs text-rose-700 font-medium">cargas &lt; 97%</span>
+            <span className="text-xs text-rose-700 font-medium">cargas &lt; 95%</span>
           </div>
           <p className="text-[10px] text-rose-700 mt-1">
             Inconformidades registradas
@@ -257,15 +257,15 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
 
       </div>
 
-      {/* Main Chart: Real Adherence (%) & Error Rate (%) vs Corporate Target Line (97.0% / 3.0%) */}
+      {/* Main Chart: Real Adherence (%) & Error Rate (%) vs Corporate Target Line (95.0% / 5.0%) */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div>
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <span>Evolução Mensal da Aderência vs Meta Corporativa (≥ 97.0%)</span>
+              <span>Evolução Mensal da Aderência vs Meta Corporativa (≥ 95.0%)</span>
             </h3>
             <p className="text-xs text-slate-500">
-              Monitoramento histórico com linha de conformidade de 97% (Dispersão máxima &le; 3%).
+              Monitoramento histórico com linha de conformidade de 95% (Dispersão máxima &le; 5%).
             </p>
           </div>
 
@@ -276,7 +276,7 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-4 h-0.5 bg-emerald-700 border border-dashed border-emerald-700"></span>
-              <span className="font-semibold text-emerald-700">Meta Corporativa (≥ 97.0%)</span>
+              <span className="font-semibold text-emerald-700">Meta Corporativa (≥ 95.0%)</span>
             </div>
           </div>
         </div>
@@ -293,11 +293,11 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
                 contentStyle={{ backgroundColor: '#0f172a', color: '#fff', borderRadius: '8px', fontSize: '12px' }}
               />
               <ReferenceLine 
-                y={97.0} 
+                y={95.0} 
                 stroke="#10b981" 
                 strokeWidth={2} 
                 strokeDasharray="4 4" 
-                label={{ value: 'META CORPORATIVA (97.0%)', position: 'insideTopRight', fill: '#059669', fontSize: 11, fontWeight: 'bold' }} 
+                label={{ value: 'META CORPORATIVA (95.0%)', position: 'insideTopRight', fill: '#059669', fontSize: 11, fontWeight: 'bold' }} 
               />
               <Line 
                 type="monotone" 
@@ -324,7 +324,7 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
                 Indicadores por Placa & Motorista Oficial (16 Caminhões)
               </h3>
               <p className="text-xs text-slate-500">
-                Dispersão de erros por veículo com indicação de cargas fora da meta de 97%.
+                Dispersão de erros por veículo com indicação de cargas fora da meta de 95%.
               </p>
             </div>
             <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">
@@ -352,12 +352,12 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
                     'Taxa de Erro'
                   ]}
                 />
-                <ReferenceLine y={3.0} stroke="#ef4444" strokeDasharray="3 3" label={{ value: 'Limite 3%', fill: '#ef4444', fontSize: 10 }} />
+                <ReferenceLine y={5.0} stroke="#ef4444" strokeDasharray="3 3" label={{ value: 'Limite 5%', fill: '#ef4444', fontSize: 10 }} />
                 <Bar dataKey="errorRate" radius={[4, 4, 0, 0]}>
                   {plateStats.map((entry, index) => (
                     <Cell 
                       key={`cell-${index}`} 
-                      fill={entry.errorRate > 3.0 ? '#ef4444' : '#3b82f6'} 
+                      fill={entry.errorRate > 5.0 ? '#ef4444' : '#3b82f6'} 
                     />
                   ))}
                 </Bar>
@@ -367,10 +367,10 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
           
           <div className="flex items-center justify-center gap-4 text-xs mt-2 text-slate-600">
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-blue-500"></span> Conforme (&ge; 97% aderência / &le; 3% erro)
+              <span className="w-3 h-3 rounded bg-blue-500"></span> Conforme (&ge; 95% aderência / &le; 5% erro)
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-rose-500"></span> Alerta de Inconformidade (&lt; 97% aderência / &gt; 3% erro)
+              <span className="w-3 h-3 rounded bg-rose-500"></span> Alerta de Inconformidade (&lt; 95% aderência / &gt; 5% erro)
             </span>
           </div>
         </div>
@@ -397,7 +397,7 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
                       </span>
                     </div>
                     <span className={`text-xs font-bold px-2 py-0.5 rounded ${
-                      ins.averageAdherenceRate >= 97.0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                      ins.averageAdherenceRate >= 95.0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                     }`}>
                       {ins.averageAdherenceRate.toFixed(2)}% aderência
                     </span>
@@ -417,7 +417,7 @@ export const DashboardAnalytics: React.FC<DashboardAnalyticsProps> = ({
                       <span className="text-slate-500 text-[10px] uppercase font-bold block">Taxa Média de Erro:</span>
                       <div className="flex items-baseline gap-1 mt-0.5">
                         <span className="font-extrabold text-slate-900 text-sm">{ins.averageErrorRate.toFixed(2)}%</span>
-                        <span className="text-[10px] text-slate-400">(Meta &le;3%)</span>
+                        <span className="text-[10px] text-slate-400">(Meta &le;5%)</span>
                       </div>
                     </div>
                   </div>

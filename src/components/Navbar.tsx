@@ -11,7 +11,8 @@ import {
   ShieldCheck, 
   PlusCircle,
   Clock,
-  PackageCheck
+  PackageCheck,
+  Bell
 } from 'lucide-react';
 import { getInspectorForDate, TOTAL_EXPEDITED_VEHICLES } from '../data/initialData';
 
@@ -24,6 +25,7 @@ interface NavbarProps {
   importedMapsCount?: number;
   onOpenNewBlitz: () => void;
   onResetData: () => void;
+  onOpenAlertsDrawer?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -34,7 +36,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   alertCount,
   importedMapsCount = 0,
   onOpenNewBlitz,
-  onResetData
+  onResetData,
+  onOpenAlertsDrawer
 }) => {
   const currentInspector = getInspectorForDate(selectedDate);
 
@@ -55,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   BLITZ DE CARREGAMENTO &bull; AMBEV
                 </h1>
                 <span className="bg-emerald-900/60 border border-emerald-500/30 text-emerald-300 text-xs px-2 py-0.5 rounded-full font-semibold">
-                  Meta &ge; 97% Aderência
+                  Meta &ge; 95% Aderência
                 </span>
               </div>
               <p className="text-xs text-slate-400">
@@ -64,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Quick Context Controls: Date & Active Inspector */}
+          {/* Quick Context Controls: Date, Active Inspector & Alerts Bell on the Right */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             
             {/* Date Selector */}
@@ -79,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </div>
 
-            {/* Inspector Badge (sem menção de datas históricas) */}
+            {/* Inspector Badge */}
             <div 
               className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-blue-500/30 bg-blue-950/40 text-blue-300 text-xs font-medium"
               title="Conferente responsável pela auditoria diurna"
@@ -101,6 +104,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <PlusCircle className="w-4 h-4" />
               <span>Nova Triagem</span>
+            </button>
+
+            {/* Notification Bell on Right Side */}
+            <button
+              onClick={onOpenAlertsDrawer}
+              id="btn-alerts-bell"
+              className="relative p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors border border-slate-700"
+              title="Alertas e Inconformidades de Carga"
+            >
+              <Bell className="w-4 h-4" />
+              {alertCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900 animate-pulse">
+                  {alertCount}
+                </span>
+              )}
             </button>
 
             {/* Reset Data */}
@@ -157,7 +175,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <BarChart3 className="w-4 h-4" />
-            <span>Dashboards & Metas (≥97%)</span>
+            <span>Dashboards & Metas (≥95%)</span>
             {alertCount > 0 && (
               <span className="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
                 {alertCount}

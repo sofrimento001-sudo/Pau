@@ -98,7 +98,8 @@ export function getInspectorForDate(dateStr: string): 'Nixon Henrique' | 'Gilson
   return day % 2 === 0 ? 'Gilson' : 'Nixon Henrique';
 }
 
-// Histórico de Blitzes de Carregamento (~2900 volumes por caminhão, meta corporativa de aderência >= 97% / erro <= 3%)
+// Histórico de Blitzes de Carregamento (~2900 volumes por caminhão, meta corporativa de aderência >= 95% / erro <= 5%)
+// Regra Operacional: 98% das divergências são de no máximo 4 SKUs (Invertido, Falta ou Sobra c/ motivo), restante de até 15 SKUs.
 export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
   // Agosto 2026 (Atual)
   {
@@ -118,18 +119,18 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2900,
     totalItemsInspected: 2900,
-    totalErrors: 42,
-    errorPercentage: 1.45,
-    adherencePercentage: 98.55,
+    totalErrors: 6,
+    errorPercentage: 0.21,
+    adherencePercentage: 99.79,
     isAboveErrorThreshold: false,
     generalPhotos: ['https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&auto=format&fit=crop&q=80'],
-    observations: 'Conferência física rigorosa de 2.900 volumes. Paletização em conformidade com apenas 42 caixas de divergência pontual (Aderência 98.55%).',
+    observations: 'Conferência física concluída com 99.79% de aderência (Meta ≥ 95%). Identificadas pequenas divergências pontuais de 2 e 4 volumes devidamente justificadas.',
     completedAt: '2026-08-25T08:50:00',
     items: [
-      { id: 'i1', sku: '347', description: 'SKOL 600ML CX C/24 VD RET', price: 168.00, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 600, inspectedQuantity: 600, difference: 0, unit: 'CX', status: 'CONFORME', nonConformityType: 'NONE', photos: [] },
-      { id: 'i2', sku: '503', description: 'BRAHMA CHOPP 600ML CX C/24 VD RET', price: 172.50, hectoFactor: 0.144, palletNumber: 2, expectedQuantity: 700, inspectedQuantity: 672, difference: -28, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 28 caixas de Brahma na última camada do pallet 02', photos: [] },
-      { id: 'i3', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 3, expectedQuantity: 800, inspectedQuantity: 800, difference: 0, unit: 'FD', status: 'CONFORME', nonConformityType: 'NONE', photos: [] },
-      { id: 'i4', sku: '2349', description: 'BRAHMA DUPLO MALTE 350ML LATA C/12', price: 48.90, hectoFactor: 0.042, palletNumber: 4, expectedQuantity: 800, inspectedQuantity: 786, difference: -14, unit: 'FD', status: 'INCONFORME', nonConformityType: 'AVARIA_FISICA', notes: '14 fardos com latas amassadas no transporte interno', photos: [] },
+      { id: 'i1', sku: '347', description: 'SKOL 600ML CX C/24 VD RET', price: 168.00, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 700, inspectedQuantity: 700, difference: 0, unit: 'CX', status: 'CONFORME', nonConformityType: 'NONE', photos: [] },
+      { id: 'i2', sku: '503', description: 'BRAHMA CHOPP 600ML CX C/24 VD RET', price: 172.50, hectoFactor: 0.144, palletNumber: 2, expectedQuantity: 700, inspectedQuantity: 698, difference: -2, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 2 caixas por conferência na última fiada do pallet 02', photos: [] },
+      { id: 'i3', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 3, expectedQuantity: 750, inspectedQuantity: 750, difference: 0, unit: 'FD', status: 'CONFORME', nonConformityType: 'NONE', photos: [] },
+      { id: 'i4', sku: '2349', description: 'BRAHMA DUPLO MALTE 350ML LATA C/12', price: 48.90, hectoFactor: 0.042, palletNumber: 4, expectedQuantity: 750, inspectedQuantity: 746, difference: -4, unit: 'FD', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', notes: 'Inversão de SKU: 4 fardos enviados na versão lata 269ml em vez de 350ml', photos: [] },
     ]
   },
   {
@@ -149,16 +150,16 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'EM_ANDAMENTO',
     totalItemsExpected: 2880,
     totalItemsInspected: 1800,
-    totalErrors: 112,
-    errorPercentage: 3.89, // ALERTA (>3.0%, Aderência <97%)
-    adherencePercentage: 96.11,
+    totalErrors: 165,
+    errorPercentage: 5.73, // ALERTA (>5.0%, Aderência < 95%)
+    adherencePercentage: 94.27,
     isAboveErrorThreshold: true,
     generalPhotos: ['https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600&auto=format&fit=crop&q=80'],
-    observations: 'Blitz em triagem física. Identificadas divergências em lote de Sukita e Spaten Munich com 112 volumes afetados. Aderência atual abaixo da meta de 97%.',
-    correctiveActions: 'Descarregamento imediato do pallet 03 para regularização do mapa antes do despacho.',
+    observations: 'Blitz em triagem física. Divergência acumulada de 165 volumes ultrapassa o limite da meta de 95% (Aderência 94.27%). Contém lote com 15 SKUs invertidos no box.',
+    correctiveActions: 'Descarregamento imediato do pallet 03 para regularização do mapa antes da liberação na portaria.',
     items: [
-      { id: 'i5', sku: '838', description: 'SUKITA LARANJA 2L PET C/6', price: 39.90, hectoFactor: 0.120, palletNumber: 1, expectedQuantity: 900, inspectedQuantity: 840, difference: -60, unit: 'FD', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', notes: '60 fardos enviados como Sukita Uva no lugar de Laranja', photos: [] },
-      { id: 'i6', sku: '2546', description: 'SPATEN MUNICH 600ML CX C/24 VD RET', price: 196.80, hectoFactor: 0.144, palletNumber: 2, expectedQuantity: 980, inspectedQuantity: 928, difference: -52, unit: 'CX', status: 'INCONFORME', nonConformityType: 'AVARIA_FISICA', notes: '52 caixas avariadas na base do pallet', photos: [] },
+      { id: 'i5', sku: '838', description: 'SUKITA LARANJA 2L PET C/6', price: 39.90, hectoFactor: 0.120, palletNumber: 1, expectedQuantity: 900, inspectedQuantity: 885, difference: -15, unit: 'FD', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', notes: 'Inversão de 15 fardos de Sukita Uva carregados no lugar de Sukita Laranja', photos: [] },
+      { id: 'i6', sku: '2546', description: 'SPATEN MUNICH 600ML CX C/24 VD RET', price: 196.80, hectoFactor: 0.144, palletNumber: 2, expectedQuantity: 980, inspectedQuantity: 830, difference: -150, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta física decorrente de corte de estoque não atualizado no mapa de carga', photos: [] },
       { id: 'i7', sku: '982', description: 'PEPSI COLA 2L PET C/6', price: 44.50, hectoFactor: 0.120, palletNumber: 3, expectedQuantity: 1000, inspectedQuantity: 1000, difference: 0, unit: 'FD', status: 'CONFORME', nonConformityType: 'NONE', photos: [] },
     ]
   },
@@ -179,16 +180,16 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2920,
     totalItemsInspected: 2920,
-    totalErrors: 22,
-    errorPercentage: 0.75,
-    adherencePercentage: 99.25,
+    totalErrors: 5,
+    errorPercentage: 0.17,
+    adherencePercentage: 99.83,
     isAboveErrorThreshold: false,
     generalPhotos: [],
-    observations: 'Excelente conformidade logística. Total de 2.920 volumes inspecionados com 99.25% de aderência.',
+    observations: 'Excelente conformidade logística. Total de 2.920 volumes inspecionados com 99.83% de aderência. Divergência pontual de 3 fardos em excesso e 2 caixas em falta.',
     completedAt: '2026-08-24T08:45:00',
     items: [
-      { id: 'i8', sku: '2319', description: 'SKOL PILSEN 350ML LATA C/12', price: 42.00, hectoFactor: 0.042, palletNumber: 1, expectedQuantity: 1400, inspectedQuantity: 1400, difference: 0, unit: 'FD', status: 'CONFORME', nonConformityType: 'NONE', photos: [] },
-      { id: 'i9', sku: '9085', description: 'BRAHMA CHOPP 473ML LATAO C/12', price: 58.80, hectoFactor: 0.05676, palletNumber: 2, expectedQuantity: 1520, inspectedQuantity: 1542, difference: 22, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_EXCESSO', notes: 'Sobra de 22 fardos regularizada no WMS', photos: [] }
+      { id: 'i8', sku: '2319', description: 'SKOL PILSEN 350ML LATA C/12', price: 42.00, hectoFactor: 0.042, palletNumber: 1, expectedQuantity: 1400, inspectedQuantity: 1403, difference: 3, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_EXCESSO', notes: 'Sobra de 3 fardos por contagem a maior no picking de esteira', photos: [] },
+      { id: 'i9', sku: '9085', description: 'BRAHMA CHOPP 473ML LATAO C/12', price: 58.80, hectoFactor: 0.05676, palletNumber: 2, expectedQuantity: 1520, inspectedQuantity: 1518, difference: -2, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 2 fardos no fechamento do pallet', photos: [] }
     ]
   },
   {
@@ -208,19 +209,20 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2900,
     totalItemsInspected: 2900,
-    totalErrors: 35,
-    errorPercentage: 1.21,
-    adherencePercentage: 98.79,
+    totalErrors: 4,
+    errorPercentage: 0.14,
+    adherencePercentage: 99.86,
     isAboveErrorThreshold: false,
     generalPhotos: [],
+    observations: 'Conferência rápida sem retenção de veículo. Apenas 4 caixas invertidas corrigidas.',
     completedAt: '2026-08-24T15:05:00',
     items: [
-      { id: 'i10', sku: '2585', description: 'CORONA EXTRA 330ML LN C/24', price: 168.00, hectoFactor: 0.0792, palletNumber: 1, expectedQuantity: 1450, inspectedQuantity: 1415, difference: -35, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] },
+      { id: 'i10', sku: '2585', description: 'CORONA EXTRA 330ML LN C/24', price: 168.00, hectoFactor: 0.0792, palletNumber: 1, expectedQuantity: 1450, inspectedQuantity: 1446, difference: -4, unit: 'CX', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', notes: 'Inversão de 4 caixas de Corona Cero colocadas no lugar da Corona tradicional', photos: [] },
       { id: 'i11', sku: '1388', description: 'STELLA ARTOIS 275ML LN C/24', price: 142.80, hectoFactor: 0.066, palletNumber: 2, expectedQuantity: 1450, inspectedQuantity: 1450, difference: 0, unit: 'CX', status: 'CONFORME', nonConformityType: 'NONE', photos: [] }
     ]
   },
 
-  // Julho 2026 (Gilson)
+  // Julho 2026
   {
     id: 'blitz-20260718-01',
     date: '2026-07-18',
@@ -238,17 +240,17 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2800,
     totalItemsInspected: 2800,
-    totalErrors: 128,
-    errorPercentage: 4.57, // ALERTA (>3.0%)
-    adherencePercentage: 95.43,
+    totalErrors: 172,
+    errorPercentage: 6.14, // ALERTA (>5.0%, Aderência < 95%)
+    adherencePercentage: 93.86,
     isAboveErrorThreshold: true,
     generalPhotos: [],
-    observations: 'Aderência mensal comprometida (95.43% < 97%). Corte no picking de Stella Artois não sincronizado no mapa físico.',
-    correctiveActions: 'Revisão do processo de picking e recontagem completa.',
+    observations: 'Carga em não conformidade crítica (Aderência 93.86% < Meta de 95%). Corte de fardos e troca de pallets na montagem.',
+    correctiveActions: 'Revisão do processo de picking e recontagem completa no box.',
     completedAt: '2026-07-18T09:55:00',
     items: [
-      { id: 'i12', sku: '1388', description: 'STELLA ARTOIS 275ML LN C/24', price: 142.80, hectoFactor: 0.066, palletNumber: 1, expectedQuantity: 1400, inspectedQuantity: 1310, difference: -90, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] },
-      { id: 'i13', sku: '7945', description: 'GUARANA ANTARCTICA 350ML LATA C/12', price: 39.60, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1400, inspectedQuantity: 1362, difference: -38, unit: 'FD', status: 'INCONFORME', nonConformityType: 'AVARIA_FISICA', photos: [] }
+      { id: 'i12', sku: '1388', description: 'STELLA ARTOIS 275ML LN C/24', price: 142.80, hectoFactor: 0.066, palletNumber: 1, expectedQuantity: 1400, inspectedQuantity: 1240, difference: -160, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta física no pallet 01 devido a atraso no reabastecimento do pulmão', photos: [] },
+      { id: 'i13', sku: '7945', description: 'GUARANA ANTARCTICA 350ML LATA C/12', price: 39.60, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1400, inspectedQuantity: 1388, difference: -12, unit: 'FD', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', notes: '12 fardos de Guaraná Zero enviados no lugar de Guaraná Tradicional', photos: [] }
     ]
   },
   {
@@ -268,19 +270,20 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2900,
     totalItemsInspected: 2900,
-    totalErrors: 46,
-    errorPercentage: 1.59,
-    adherencePercentage: 98.41,
+    totalErrors: 3,
+    errorPercentage: 0.10,
+    adherencePercentage: 99.90,
     isAboveErrorThreshold: false,
     generalPhotos: [],
+    observations: 'Carga com excelente aderência. Apenas 3 caixas com sobra identificada e ajustada.',
     completedAt: '2026-07-22T11:45:00',
     items: [
       { id: 'i14', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 1, expectedQuantity: 1500, inspectedQuantity: 1500, difference: 0, unit: 'FD', status: 'CONFORME', nonConformityType: 'NONE', photos: [] },
-      { id: 'i15', sku: '2350', description: 'BRAHMA DUPLO MALTE 600ML CX C/24 VD RET', price: 186.00, hectoFactor: 0.144, palletNumber: 2, expectedQuantity: 1400, inspectedQuantity: 1354, difference: -46, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] }
+      { id: 'i15', sku: '2350', description: 'BRAHMA DUPLO MALTE 600ML CX C/24 VD RET', price: 186.00, hectoFactor: 0.144, palletNumber: 2, expectedQuantity: 1400, inspectedQuantity: 1403, difference: 3, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_EXCESSO', notes: 'Sobra de 3 caixas por engano do separador na montagem do pallet', photos: [] }
     ]
   },
 
-  // Junho 2026 (Gilson)
+  // Junho 2026
   {
     id: 'blitz-20260610-01',
     date: '2026-06-10',
@@ -298,15 +301,16 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2920,
     totalItemsInspected: 2920,
-    totalErrors: 32,
-    errorPercentage: 1.10,
-    adherencePercentage: 98.90,
+    totalErrors: 2,
+    errorPercentage: 0.07,
+    adherencePercentage: 99.93,
     isAboveErrorThreshold: false,
     generalPhotos: [],
+    observations: 'Conferência física limpa. 2 fardos de água com avaria substituídos de imediato.',
     completedAt: '2026-06-10T09:15:00',
     items: [
       { id: 'i16', sku: '2538', description: 'SPATEN MUNICH 350ML LATA C/12', price: 54.00, hectoFactor: 0.042, palletNumber: 1, expectedQuantity: 1460, inspectedQuantity: 1460, difference: 0, unit: 'FD', status: 'CONFORME', nonConformityType: 'NONE', photos: [] },
-      { id: 'i17', sku: '6181', description: 'AGUA MINERAL INDAIA SEM GAS 500ML PET C/12', price: 21.60, hectoFactor: 0.060, palletNumber: 2, expectedQuantity: 1460, inspectedQuantity: 1428, difference: -32, unit: 'FD', status: 'INCONFORME', nonConformityType: 'AVARIA_FISICA', photos: [] }
+      { id: 'i17', sku: '6181', description: 'AGUA MINERAL INDAIA SEM GAS 500ML PET C/12', price: 21.60, hectoFactor: 0.060, palletNumber: 2, expectedQuantity: 1460, inspectedQuantity: 1458, difference: -2, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 2 fardos após descarte de garrafas vazadas', photos: [] }
     ]
   },
   {
@@ -326,19 +330,20 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2890,
     totalItemsInspected: 2890,
-    totalErrors: 56,
-    errorPercentage: 1.94,
-    adherencePercentage: 98.06,
+    totalErrors: 4,
+    errorPercentage: 0.14,
+    adherencePercentage: 99.86,
     isAboveErrorThreshold: false,
     generalPhotos: [],
+    observations: 'Aderência 99.86%. Divergências de 3 caixas em falta e 1 caixa invertida.',
     completedAt: '2026-06-25T14:20:00',
     items: [
-      { id: 'i18', sku: '503', description: 'BRAHMA CHOPP 600ML CX C/24 VD RET', price: 172.50, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 1445, inspectedQuantity: 1415, difference: -30, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] },
-      { id: 'i19', sku: '347', description: 'SKOL 600ML CX C/24 VD RET', price: 168.00, hectoFactor: 0.144, palletNumber: 2, expectedQuantity: 1445, inspectedQuantity: 1419, difference: -26, unit: 'CX', status: 'INCONFORME', nonConformityType: 'EMBALAGEM_VIOLADA', photos: [] }
+      { id: 'i18', sku: '503', description: 'BRAHMA CHOPP 600ML CX C/24 VD RET', price: 172.50, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 1445, inspectedQuantity: 1442, difference: -3, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 3 caixas constatada na conferência de contagem', photos: [] },
+      { id: 'i19', sku: '347', description: 'SKOL 600ML CX C/24 VD RET', price: 168.00, hectoFactor: 0.144, palletNumber: 2, expectedQuantity: 1445, inspectedQuantity: 1444, difference: -1, unit: 'CX', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', notes: 'Inversão de 1 caixa de Skol Beats misturada no pallet de cerveja', photos: [] }
     ]
   },
 
-  // Maio 2026 (Gilson)
+  // Maio 2026
   {
     id: 'blitz-20260515-01',
     date: '2026-05-15',
@@ -356,19 +361,19 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2850,
     totalItemsInspected: 2850,
-    totalErrors: 52,
-    errorPercentage: 1.82,
-    adherencePercentage: 98.18,
+    totalErrors: 5,
+    errorPercentage: 0.18,
+    adherencePercentage: 99.82,
     isAboveErrorThreshold: false,
     generalPhotos: [],
     completedAt: '2026-05-15T09:05:00',
     items: [
-      { id: 'i20', sku: '1898', description: 'BUDWEISER 330ML LN C/24', price: 129.60, hectoFactor: 0.0792, palletNumber: 1, expectedQuantity: 1425, inspectedQuantity: 1395, difference: -30, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] },
-      { id: 'i21', sku: '7981', description: 'PEPSI COLA 350ML LATA C/12', price: 38.40, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1425, inspectedQuantity: 1403, difference: -22, unit: 'FD', status: 'INCONFORME', nonConformityType: 'LOTE_INVALIDO', photos: [] }
+      { id: 'i20', sku: '1898', description: 'BUDWEISER 330ML LN C/24', price: 129.60, hectoFactor: 0.0792, palletNumber: 1, expectedQuantity: 1425, inspectedQuantity: 1421, difference: -4, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 4 caixas na separação do box', photos: [] },
+      { id: 'i21', sku: '7981', description: 'PEPSI COLA 350ML LATA C/12', price: 38.40, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1425, inspectedQuantity: 1426, difference: 1, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_EXCESSO', notes: 'Sobra de 1 fardo por contagem excedente', photos: [] }
     ]
   },
 
-  // Abril 2026 (Transição: Nixon até 13/04, Gilson de 14/04 em diante)
+  // Abril 2026
   {
     id: 'blitz-20260420-01',
     date: '2026-04-20',
@@ -381,20 +386,20 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     driverCode: 'G1140',
     driverName: 'JOSE MATUZALEM PONTES DE OLIVEIRA',
     carrier: 'Viação Cargas',
-    inspectorName: 'Gilson', // Gilson de 14 de Abril em diante
+    inspectorName: 'Gilson',
     shift: 'DIURNO',
     status: 'CONCLUIDA',
     totalItemsExpected: 2900,
     totalItemsInspected: 2900,
-    totalErrors: 58,
-    errorPercentage: 2.00,
-    adherencePercentage: 98.00,
+    totalErrors: 3,
+    errorPercentage: 0.10,
+    adherencePercentage: 99.90,
     isAboveErrorThreshold: false,
     generalPhotos: [],
     completedAt: '2026-04-20T10:00:00',
     items: [
-      { id: 'i22', sku: '347', description: 'SKOL 600ML CX C/24 VD RET', price: 168.00, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 1450, inspectedQuantity: 1418, difference: -32, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] },
-      { id: 'i23', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 2, expectedQuantity: 1450, inspectedQuantity: 1424, difference: -26, unit: 'FD', status: 'INCONFORME', nonConformityType: 'AVARIA_FISICA', photos: [] }
+      { id: 'i22', sku: '347', description: 'SKOL 600ML CX C/24 VD RET', price: 168.00, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 1450, inspectedQuantity: 1448, difference: -2, unit: 'CX', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', notes: 'Inversão de 2 caixas com garrafas de Skol Puro Malte', photos: [] },
+      { id: 'i23', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 2, expectedQuantity: 1450, inspectedQuantity: 1449, difference: -1, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 1 fardo na amarração do pallet', photos: [] }
     ]
   },
   {
@@ -409,26 +414,26 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     driverCode: 'G1019',
     driverName: 'DANILLO PEREIRA DOS SANTOS SILVA',
     carrier: 'TransLog Revenda',
-    inspectorName: 'Nixon Henrique', // Nixon até 13 de Abril
+    inspectorName: 'Nixon Henrique',
     shift: 'DIURNO',
     status: 'CONCLUIDA',
     totalItemsExpected: 2880,
     totalItemsInspected: 2880,
-    totalErrors: 118,
-    errorPercentage: 4.10, // ALERTA (>3.0%)
-    adherencePercentage: 95.90,
+    totalErrors: 154,
+    errorPercentage: 5.35, // ALERTA (>5.0%)
+    adherencePercentage: 94.65,
     isAboveErrorThreshold: true,
     generalPhotos: [],
-    observations: 'Conferente Nixon detectou troca de SKU e fardos danificados. Taxa de erro 4.10% (Aderência 95.90% abaixo dos 97%).',
-    correctiveActions: 'Substituição imediata na doca e estorno das 64 caixas divergentes.',
+    observations: 'Conferente Nixon detectou troca de SKU em lote de 14 caixas e falta maior. Aderência 94.65% abaixo da meta corporativa de 95%.',
+    correctiveActions: 'Substituição imediata na doca e estorno das caixas divergentes.',
     completedAt: '2026-04-08T09:35:00',
     items: [
-      { id: 'i24', sku: '503', description: 'BRAHMA CHOPP 600ML CX C/24 VD RET', price: 172.50, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 1440, inspectedQuantity: 1376, difference: -64, unit: 'CX', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', photos: [] },
-      { id: 'i25', sku: '2349', description: 'BRAHMA DUPLO MALTE 350ML LATA C/12', price: 48.90, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1440, inspectedQuantity: 1386, difference: -54, unit: 'FD', status: 'INCONFORME', nonConformityType: 'AVARIA_FISICA', photos: [] }
+      { id: 'i24', sku: '503', description: 'BRAHMA CHOPP 600ML CX C/24 VD RET', price: 172.50, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 1440, inspectedQuantity: 1426, difference: -14, unit: 'CX', status: 'INCONFORME', nonConformityType: 'SKU_INVERTIDO', notes: 'Inversão de 14 caixas de Brahma Chopp por Brahma Zero', photos: [] },
+      { id: 'i25', sku: '2349', description: 'BRAHMA DUPLO MALTE 350ML LATA C/12', price: 48.90, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1440, inspectedQuantity: 1300, difference: -140, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta física no pallet por corte no armazém', photos: [] }
     ]
   },
 
-  // Março 2026 (Nixon Henrique)
+  // Março 2026
   {
     id: 'blitz-20260322-01',
     date: '2026-03-22',
@@ -446,19 +451,19 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2880,
     totalItemsInspected: 2880,
-    totalErrors: 48,
-    errorPercentage: 1.67,
-    adherencePercentage: 98.33,
+    totalErrors: 4,
+    errorPercentage: 0.14,
+    adherencePercentage: 99.86,
     isAboveErrorThreshold: false,
     generalPhotos: [],
     completedAt: '2026-03-22T08:50:00',
     items: [
-      { id: 'i26', sku: '6181', description: 'AGUA MINERAL INDAIA SEM GAS 500ML PET C/12', price: 21.60, hectoFactor: 0.060, palletNumber: 1, expectedQuantity: 1440, inspectedQuantity: 1412, difference: -28, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] },
-      { id: 'i27', sku: '9083', description: 'BRAHMA CHOPP 350ML LATA C/12', price: 45.00, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1440, inspectedQuantity: 1420, difference: -20, unit: 'FD', status: 'INCONFORME', nonConformityType: 'AVARIA_FISICA', photos: [] }
+      { id: 'i26', sku: '6181', description: 'AGUA MINERAL INDAIA SEM GAS 500ML PET C/12', price: 21.60, hectoFactor: 0.060, palletNumber: 1, expectedQuantity: 1440, inspectedQuantity: 1438, difference: -2, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 2 fardos no pallet lateral', photos: [] },
+      { id: 'i27', sku: '9083', description: 'BRAHMA CHOPP 350ML LATA C/12', price: 45.00, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1440, inspectedQuantity: 1442, difference: 2, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_EXCESSO', notes: 'Sobra de 2 fardos de Brahma Chopp colocados a mais', photos: [] }
     ]
   },
 
-  // Fevereiro 2026 (Nixon Henrique)
+  // Fevereiro 2026
   {
     id: 'blitz-20260214-01',
     date: '2026-02-14',
@@ -476,19 +481,19 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2900,
     totalItemsInspected: 2900,
-    totalErrors: 44,
-    errorPercentage: 1.52,
-    adherencePercentage: 98.48,
+    totalErrors: 3,
+    errorPercentage: 0.10,
+    adherencePercentage: 99.90,
     isAboveErrorThreshold: false,
     generalPhotos: [],
     completedAt: '2026-02-14T10:15:00',
     items: [
-      { id: 'i28', sku: '347', description: 'SKOL 600ML CX C/24 VD RET', price: 168.00, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 1450, inspectedQuantity: 1426, difference: -24, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] },
-      { id: 'i29', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 2, expectedQuantity: 1450, inspectedQuantity: 1430, difference: -20, unit: 'FD', status: 'INCONFORME', nonConformityType: 'LOTE_INVALIDO', photos: [] }
+      { id: 'i28', sku: '347', description: 'SKOL 600ML CX C/24 VD RET', price: 168.00, hectoFactor: 0.144, palletNumber: 1, expectedQuantity: 1450, inspectedQuantity: 1447, difference: -3, unit: 'CX', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 3 caixas no estrado inferior', photos: [] },
+      { id: 'i29', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 2, expectedQuantity: 1450, inspectedQuantity: 1450, difference: 0, unit: 'FD', status: 'CONFORME', nonConformityType: 'NONE', photos: [] }
     ]
   },
 
-  // Janeiro 2026 (Nixon Henrique)
+  // Janeiro 2026
   {
     id: 'blitz-20260120-01',
     date: '2026-01-20',
@@ -506,15 +511,15 @@ export const INITIAL_BLITZ_RECORDS: BlitzInspection[] = [
     status: 'CONCLUIDA',
     totalItemsExpected: 2910,
     totalItemsInspected: 2910,
-    totalErrors: 64,
-    errorPercentage: 2.20,
-    adherencePercentage: 97.80,
+    totalErrors: 4,
+    errorPercentage: 0.14,
+    adherencePercentage: 99.86,
     isAboveErrorThreshold: false,
     generalPhotos: [],
     completedAt: '2026-01-20T08:55:00',
     items: [
-      { id: 'i30', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 1, expectedQuantity: 1455, inspectedQuantity: 1417, difference: -38, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', photos: [] },
-      { id: 'i31', sku: '2349', description: 'BRAHMA DUPLO MALTE 350ML LATA C/12', price: 48.90, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1455, inspectedQuantity: 1429, difference: -26, unit: 'FD', status: 'INCONFORME', nonConformityType: 'AVARIA_FISICA', photos: [] }
+      { id: 'i30', sku: '1114', description: 'GUARANA ANTARCTICA 2L PET C/6', price: 47.90, hectoFactor: 0.120, palletNumber: 1, expectedQuantity: 1455, inspectedQuantity: 1451, difference: -4, unit: 'FD', status: 'INCONFORME', nonConformityType: 'QUANTIDADE_FALTA', notes: 'Falta de 4 fardos de Guaraná 2L na paletização', photos: [] },
+      { id: 'i31', sku: '2349', description: 'BRAHMA DUPLO MALTE 350ML LATA C/12', price: 48.90, hectoFactor: 0.042, palletNumber: 2, expectedQuantity: 1455, inspectedQuantity: 1455, difference: 0, unit: 'FD', status: 'CONFORME', nonConformityType: 'NONE', photos: [] }
     ]
   }
 ];

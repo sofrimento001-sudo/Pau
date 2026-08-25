@@ -50,7 +50,7 @@ export const DailyBlitzSection: React.FC<DailyBlitzSectionProps> = ({
   const divisor = totalInspectedToday > 0 ? totalInspectedToday : (totalExpectedToday > 0 ? totalExpectedToday : 1);
   const todayErrorRate = divisor > 0 ? (totalErrorsToday / divisor) * 100 : 0;
   const todayAdherenceRate = Math.max(0, 100 - todayErrorRate);
-  const isDailyAlert = todayErrorRate > 3.0 || todayAdherenceRate < 97.0;
+  const isDailyAlert = todayErrorRate > 5.0 || todayAdherenceRate < 95.0;
 
   return (
     <div id="daily-blitz-section" className="space-y-6">
@@ -68,7 +68,7 @@ export const DailyBlitzSection: React.FC<DailyBlitzSectionProps> = ({
             </h2>
             <p className="text-sm text-slate-600 mt-1">
               Conferente Designado: <span className="font-semibold text-slate-900">{dailyDraw?.inspectorExpected || 'Responsável do Turno'}</span> &bull; 
-              Meta Corporativa: <strong className="text-emerald-700 font-bold">&ge; 97% de Aderência</strong> (Dispersão máxima &le; 3%).
+              Meta Corporativa: <strong className="text-emerald-700 font-bold">&ge; 95% de Aderência</strong> (Dispersão máxima &le; 5%).
             </p>
           </div>
 
@@ -114,17 +114,17 @@ export const DailyBlitzSection: React.FC<DailyBlitzSectionProps> = ({
               <span className={`text-lg font-bold ${isDailyAlert ? 'text-rose-600' : 'text-slate-900'}`}>
                 {todayErrorRate.toFixed(2)}%
               </span>
-              <span className="text-[10px] text-slate-400 font-normal">(Meta: &le; 3%)</span>
+              <span className="text-[10px] text-slate-400 font-normal">(Meta: &le; 5%)</span>
             </div>
           </div>
 
-          <div className={`rounded-lg p-3 border ${todayAdherenceRate >= 97 ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`}>
+          <div className={`rounded-lg p-3 border ${todayAdherenceRate >= 95 ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`}>
             <span className="text-[11px] font-medium text-slate-500 block uppercase">Aderência de Carga</span>
             <div className="flex items-center gap-1.5">
-              <span className={`text-lg font-bold ${todayAdherenceRate >= 97 ? 'text-emerald-700' : 'text-rose-600'}`}>
+              <span className={`text-lg font-bold ${todayAdherenceRate >= 95 ? 'text-emerald-700' : 'text-rose-600'}`}>
                 {todayAdherenceRate.toFixed(2)}%
               </span>
-              <span className="text-[10px] text-slate-400 font-normal">(Meta: &ge; 97%)</span>
+              <span className="text-[10px] text-slate-400 font-normal">(Meta: &ge; 95%)</span>
             </div>
           </div>
         </div>

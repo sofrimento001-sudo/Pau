@@ -75,9 +75,9 @@ export class StorageService {
       ? Number(((totalErrors / divisor) * 100).toFixed(2))
       : 0;
     
-    // Conforme a regra de negócio: meta corporativa de aderência >= 97% (erro <= 3.0%)
+    // Conforme a regra de negócio: meta corporativa de aderência >= 95% (erro <= 5.0%)
     const adherencePercentage = Number((Math.max(0, 100 - errorPercentage)).toFixed(2));
-    const isAboveErrorThreshold = errorPercentage > 3.0 || adherencePercentage < 97.0;
+    const isAboveErrorThreshold = errorPercentage > 5.0 || adherencePercentage < 95.0;
 
     const updatedBlitz: BlitzInspection = {
       ...blitz,
@@ -464,7 +464,7 @@ export class StorageService {
         totalItems: val.totalItems,
         totalErrors: val.totalErrors,
         realErrorRate: realErrorRate,
-        targetErrorRate: 3.0, // Meta máxima de 3.0% de erro (>=97% aderência)
+        targetErrorRate: 5.0, // Meta máxima de 5.0% de erro (>=95% aderência)
         adherenceRate: adherenceRate,
         alertCount: val.alertCount
       });

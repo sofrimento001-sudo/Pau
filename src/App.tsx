@@ -33,6 +33,7 @@ import { VehicleFleetManager } from './components/VehicleFleetManager';
 import { ReportPdfExport } from './components/ReportPdfExport';
 import { InspectionModal } from './components/InspectionModal';
 import { NewBlitzModal } from './components/NewBlitzModal';
+import { AlertsBellDrawer } from './components/AlertsBellDrawer';
 import { generateTruckLoadItems } from './data/productCatalog';
 import { TOTAL_EXPEDITED_VEHICLES, getInspectorForDate } from './data/initialData';
 
@@ -50,10 +51,11 @@ export default function App() {
   const [dailyDraw, setDailyDraw] = useState<DailyDraw | null>(null);
   const [importedMaps, setImportedMaps] = useState<ImportedDailyMap[]>([]);
 
-  // Modals
+  // Modals & Drawers
   const [activeInspectionBlitz, setActiveInspectionBlitz] = useState<BlitzInspection | null>(null);
   const [isInspectionModalOpen, setIsInspectionModalOpen] = useState(false);
   const [isNewBlitzModalOpen, setIsNewBlitzModalOpen] = useState(false);
+  const [isAlertsDrawerOpen, setIsAlertsDrawerOpen] = useState(false);
 
   // Filters for History Table
   const [filter, setFilter] = useState<FilterState>({
@@ -323,6 +325,7 @@ export default function App() {
         importedMapsCount={importedMaps.length}
         onOpenNewBlitz={() => setIsNewBlitzModalOpen(true)}
         onResetData={handleResetData}
+        onOpenAlertsDrawer={() => setIsAlertsDrawerOpen(true)}
       />
 
       {/* Main Content Area */}
@@ -415,13 +418,21 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-300">Blitz de Carregamento &bull; Aferição de Qualidade Ambev</span>
-            <span className="text-emerald-400 font-semibold">| Meta Corporativa: &ge; 97.0% de Aderência (Erro &le; 3.0%)</span>
+            <span className="text-emerald-400 font-semibold">| Meta Corporativa: &ge; 95.0% de Aderência (Erro &le; 5.0%)</span>
           </div>
           <div>
             Rotina 03.02.36.02 &bull; Universo Operacional: {TOTAL_EXPEDITED_VEHICLES.toLocaleString('pt-BR')} carros (2 sorteios/dia útil)
           </div>
         </div>
       </footer>
+
+      {/* Side Alerts Bell Drawer Panel */}
+      <AlertsBellDrawer
+        isOpen={isAlertsDrawerOpen}
+        onClose={() => setIsAlertsDrawerOpen(false)}
+        blitzesWithAlert={blitzesWithAlert}
+        onSelectBlitz={handleStartInspection}
+      />
 
       {/* Modal: Physical Triage Inspection */}
       <InspectionModal

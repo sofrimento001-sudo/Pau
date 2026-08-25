@@ -80,8 +80,8 @@ export interface BlitzInspection {
   totalItemsInspected: number;
   totalErrors: number;
   errorPercentage: number; // Dispersão (Taxa de Erro %)
-  adherencePercentage: number; // Aderência % (100 - errorPercentage) >= 97%
-  isAboveErrorThreshold: boolean; // errorPercentage > 3.0% (ou adherence < 97.0%)
+  adherencePercentage: number; // Aderência % (100 - errorPercentage) >= 95%
+  isAboveErrorThreshold: boolean; // errorPercentage > 5.0% (ou adherence < 95.0%)
   
   // General photos & notes
   generalPhotos: string[]; // Mapa, Carreta, Lacres
@@ -151,8 +151,8 @@ export interface MonthlyStats {
   totalItems: number;
   totalErrors: number;
   realErrorRate: number; // Real (%)
-  targetErrorRate: number; // Meta máxima 3.0%
-  adherenceRate: number; // Real Aderência (%) (Meta >= 97.0%)
+  targetErrorRate: number; // Meta máxima 5.0%
+  adherenceRate: number; // Real Aderência (%) (Meta >= 95.0%)
   alertCount: number;
 }
 

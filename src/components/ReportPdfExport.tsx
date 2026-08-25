@@ -85,7 +85,7 @@ export const ReportPdfExport: React.FC<ReportPdfExportProps> = ({
             <span>Relatório Executivo & Laudo de Auditoria</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Laudo oficial de blitz de carregamento (&ge; 97% de aderência). Formatado para impressão em folha A4 e salvamento em PDF.
+            Laudo oficial de blitz de carregamento (&ge; 95% de aderência). Formatado para impressão em folha A4 e salvamento em PDF.
           </p>
         </div>
 
@@ -125,7 +125,7 @@ export const ReportPdfExport: React.FC<ReportPdfExportProps> = ({
                   RELATÓRIO DE BLITZ & AFERIÇÃO DE CARREGAMENTO
                 </h1>
                 <p className="text-xs text-slate-500 font-medium">
-                  Auditoria Física &bull; Ambev / Revenda &bull; Meta &ge; 97.0% de Aderência
+                  Auditoria Física &bull; Ambev / Revenda &bull; Meta &ge; 95.0% de Aderência
                 </p>
               </div>
             </div>
@@ -133,7 +133,7 @@ export const ReportPdfExport: React.FC<ReportPdfExportProps> = ({
             <div className="text-right text-xs">
               <div className="font-bold text-slate-900">Emissão: {new Date().toLocaleDateString('pt-BR')}</div>
               <div className="text-slate-500">Ref: {selectedMonth === 'ALL' ? 'Histórico Geral' : selectedMonth}</div>
-              <div className="font-bold text-emerald-700 mt-0.5">Meta Aderência: &ge; 97.0% (Erro &le; 3.0%)</div>
+              <div className="font-bold text-emerald-700 mt-0.5">Meta Aderência: &ge; 95.0% (Erro &le; 5.0%)</div>
             </div>
           </div>
         </div>
@@ -152,14 +152,14 @@ export const ReportPdfExport: React.FC<ReportPdfExportProps> = ({
 
           <div>
             <span className="text-slate-500 block uppercase text-[10px] font-bold">Aderência Global</span>
-            <span className={`text-xl font-black ${globalAdherenceRate >= 97 ? 'text-emerald-700' : 'text-rose-600'}`}>
+            <span className={`text-xl font-black ${globalAdherenceRate >= 95 ? 'text-emerald-700' : 'text-rose-600'}`}>
               {globalAdherenceRate.toFixed(2)}%
             </span>
           </div>
 
           <div>
             <span className="text-slate-500 block uppercase text-[10px] font-bold">Taxa de Dispersão (Erro)</span>
-            <span className={`text-xl font-black ${globalErrorRate > 3.0 ? 'text-rose-600' : 'text-slate-900'}`}>
+            <span className={`text-xl font-black ${globalErrorRate > 5.0 ? 'text-rose-600' : 'text-slate-900'}`}>
               {globalErrorRate.toFixed(2)}%
             </span>
           </div>
@@ -173,14 +173,14 @@ export const ReportPdfExport: React.FC<ReportPdfExportProps> = ({
           </div>
           <p>
             Universo operacional de <strong>1.854 veículos expedidos</strong>. Sorteio e aferição física diária de <strong>2 veículos por dia útil</strong> (segunda a sexta, exceto feriados nacionais) por rotatividade entre os mapas importados da Rotina 03.02.36.02.
-            Meta corporativa: aderência de carregamento superior ou igual a <strong>97.0%</strong> (dispersão máxima tolerada de 3.0%). Cargas fora do padrão são submetidas a correção física imediata.
+            Meta corporativa: aderência de carregamento superior ou igual a <strong>95.0%</strong> (dispersão máxima tolerada de 5.0%). 98% das divergências devem ser de no máximo 4 SKUs (invertido, falta ou sobra com motivo registrado) e o restante até 15 SKUs.
           </p>
         </div>
 
         {/* Monthly Performance Table */}
         <div className="mb-6">
           <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
-            1. Desempenho Mensal vs Meta Corporativa (≥ 97.0%)
+            1. Desempenho Mensal vs Meta Corporativa (≥ 95.0%)
           </h3>
           <div className="border border-slate-200 rounded-lg overflow-hidden text-xs">
             <table className="w-full text-left">
@@ -198,19 +198,19 @@ export const ReportPdfExport: React.FC<ReportPdfExportProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {monthlyStats.map((ms, idx) => (
-                  <tr key={idx} className={ms.adherenceRate < 97.0 ? 'bg-rose-50/50' : ''}>
+                  <tr key={idx} className={ms.adherenceRate < 95.0 ? 'bg-rose-50/50' : ''}>
                     <td className="py-2 px-3 font-semibold text-slate-900">{ms.monthName}</td>
                     <td className="py-2 px-3 text-center">{ms.totalBlitzes}</td>
                     <td className="py-2 px-3 text-center">{ms.totalItems.toLocaleString('pt-BR')}</td>
                     <td className="py-2 px-3 text-center font-bold text-rose-600">{ms.totalErrors.toLocaleString('pt-BR')}</td>
                     <td className="py-2 px-3 text-center font-bold text-emerald-700">{ms.adherenceRate.toFixed(2)}%</td>
-                    <td className="py-2 px-3 text-center font-semibold text-slate-600">&ge; 97.0%</td>
+                    <td className="py-2 px-3 text-center font-semibold text-slate-600">&ge; 95.0%</td>
                     <td className="py-2 px-3 text-center font-bold">{ms.realErrorRate.toFixed(2)}%</td>
                     <td className="py-2 px-3 text-center">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        ms.adherenceRate >= 97.0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                        ms.adherenceRate >= 95.0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
                       }`}>
-                        {ms.adherenceRate >= 97.0 ? '✓ Aprovado' : '⚠ Abaixo da Meta'}
+                        {ms.adherenceRate >= 95.0 ? '✓ Aprovado' : '⚠ Abaixo da Meta'}
                       </span>
                     </td>
                   </tr>

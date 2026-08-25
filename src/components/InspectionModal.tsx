@@ -65,8 +65,8 @@ export const InspectionModal: React.FC<InspectionModalProps> = ({
     : 0;
   const adherencePercentage = Number(Math.max(0, 100 - errorPercentage).toFixed(2));
   
-  // Meta corporativa: Aderência >= 97% (Erro <= 3.0%)
-  const isAlert = errorPercentage > 3.0 || adherencePercentage < 97.0;
+  // Meta corporativa: Aderência >= 95% (Erro <= 5.0%)
+  const isAlert = errorPercentage > 5.0 || adherencePercentage < 95.0;
 
   // Handle Item Changes
   const handleItemChange = (index: number, field: keyof InspectionItem, value: any) => {
@@ -252,11 +252,11 @@ export const InspectionModal: React.FC<InspectionModalProps> = ({
             </div>
           </div>
 
-          {/* Right Metrics: Meta 97% vs Real */}
+          {/* Right Metrics: Meta 95% vs Real */}
           <div className="flex items-center gap-3">
             <div className="text-right">
               <span className="text-[10px] text-slate-500 uppercase block">Meta Aderência:</span>
-              <span className="font-bold text-slate-700">&ge; 97.0%</span>
+              <span className="font-bold text-slate-700">&ge; 95.0%</span>
             </div>
 
             <div className={`px-3 py-1.5 rounded-lg border flex items-center gap-2 ${
@@ -279,12 +279,19 @@ export const InspectionModal: React.FC<InspectionModalProps> = ({
         {/* Modal Scrollable Body */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1 text-slate-800">
           
-          {/* Alert Message if < 97% */}
+          {/* Operational Rule Indicator */}
+          <div className="p-2.5 rounded-lg bg-blue-50/80 border border-blue-200 text-blue-900 text-xs flex items-center justify-between">
+            <span className="font-medium">
+              <strong>Regra Operacional Ambev:</strong> 98% das divergências devem ser de no máximo 4 SKUs (Invertido, Falta ou Sobra c/ motivo informado). Restante até 15 SKUs. Meta &ge; 95.0% de aderência.
+            </span>
+          </div>
+
+          {/* Alert Message if < 95% */}
           {isAlert && (
             <div className="p-3.5 rounded-xl bg-rose-100/80 border border-rose-300 text-rose-900 text-xs flex items-start gap-2.5 shadow-xs">
               <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold block">Taxa de Inconformidade Abaixo da Meta Corporativa (Aderência &lt; 97%)</span>
+                <span className="font-bold block">Taxa de Inconformidade Abaixo da Meta Corporativa (Aderência &lt; 95%)</span>
                 <span>
                   Este carregamento apresentou <strong>{adherencePercentage.toFixed(2)}% de aderência</strong> ({errorPercentage.toFixed(2)}% de erro / divergências). A mercadoria NÃO deve ser liberada na portaria sem regularização física e alinhamento com a supervisão.
                 </span>
